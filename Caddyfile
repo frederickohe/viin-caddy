@@ -14,7 +14,7 @@ api.viin.app {
 	}
 }
 
-task.viin.app {
+deeptown.viin.app {
 	reverse_proxy viin_web:80 {
 		header_up Host {host}
 		header_up X-Forwarded-Proto {scheme}
@@ -25,6 +25,10 @@ task.viin.app {
 	request_body {
 		max_size 50MB
 	}
+}
+
+task.viin.app {
+	redir https://deeptown.viin.app{uri} permanent
 }
 
 db.viin.app {
