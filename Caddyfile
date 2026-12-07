@@ -14,7 +14,7 @@ api.viin.app {
 	}
 }
 
-deeptown.viin.app {
+viin.app, www.viin.app {
 	reverse_proxy viin_web:80 {
 		header_up Host {host}
 		header_up X-Forwarded-Proto {scheme}
@@ -27,8 +27,8 @@ deeptown.viin.app {
 	}
 }
 
-task.viin.app {
-	redir https://deeptown.viin.app{uri} permanent
+deeptown.viin.app, task.viin.app {
+	redir https://viin.app{uri} permanent
 }
 
 db.viin.app {
