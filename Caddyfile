@@ -7,6 +7,13 @@ api.viin.app {
 		header_up X-Forwarded-Proto {scheme}
 		header_up X-Real-IP {remote}
 		header_up X-Forwarded-For {remote}
+		flush_interval -1
+		transport http {
+			versions 1.1
+			response_header_timeout 5m
+			read_timeout 5m
+			write_timeout 5m
+		}
 	}
 
 	request_body {
